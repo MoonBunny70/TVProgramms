@@ -1,6 +1,9 @@
 package ru.university.sidelnikov_d_a.repository.jdbc;
 
-import ru.university.sidelnikov_d_a.database.Database;
+import org.springframework.stereotype.Repository;
+
+import javax.sql.DataSource;
+
 import ru.university.sidelnikov_d_a.model.Channel;
 import ru.university.sidelnikov_d_a.model.Genre;
 import ru.university.sidelnikov_d_a.model.Program;
@@ -15,7 +18,15 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
+@Repository
 public class ProgramRepositoryJdbc implements ProgramRepository {
+    private final DataSource dataSource;
+
+    public ProgramRepositoryJdbc(DataSource dataSource) {
+        this.dataSource = dataSource;
+    }
+
+    @Override
     public List<Program> getAll() {
         List<Program> programs = new ArrayList<>();
 
@@ -30,7 +41,7 @@ public class ProgramRepositoryJdbc implements ProgramRepository {
                 JOIN genres g ON p.genre_id = g.id
                 """;
 
-        try (Connection connection = Database.getConnection();
+        try (Connection connection = dataSource.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql);
              ResultSet resultSet = statement.executeQuery()) {
 
@@ -63,6 +74,7 @@ public class ProgramRepositoryJdbc implements ProgramRepository {
         return programs;
     }
 
+    @Override
     public Program getById(Long id) {
         String sql = """
                 SELECT
@@ -76,7 +88,7 @@ public class ProgramRepositoryJdbc implements ProgramRepository {
                 WHERE p.id = ?
                 """;
 
-        try (Connection connection = Database.getConnection();
+        try (Connection connection = dataSource.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setLong(1, id);
@@ -87,7 +99,7 @@ public class ProgramRepositoryJdbc implements ProgramRepository {
                     String name = resultSet.getString("name");
 
                     Long channelId = resultSet.getLong("channel_id");
-                    String channelName = resultSet.getString("channelName");
+                    String channelName = resultSet.getString("channel_name");
                     Channel channel = new Channel(channelId, channelName);
 
                     Long genreID = resultSet.getLong("genre_id");
@@ -108,6 +120,7 @@ public class ProgramRepositoryJdbc implements ProgramRepository {
         return null;
     }
 
+    @Override
     public List<Program> getByChannel(Channel channel) {
         List<Program> programs = new ArrayList<>();
 
@@ -123,7 +136,7 @@ public class ProgramRepositoryJdbc implements ProgramRepository {
                 WHERE c.id = ?
                 """;
 
-        try (Connection connection = Database.getConnection();
+        try (Connection connection = dataSource.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setLong(1, channel.getId());
@@ -162,6 +175,7 @@ public class ProgramRepositoryJdbc implements ProgramRepository {
         return programs;
     }
 
+    @Override
     public List<Program> getByGenre(Genre genre) {
         List<Program> programs = new ArrayList<>();
 
@@ -177,7 +191,7 @@ public class ProgramRepositoryJdbc implements ProgramRepository {
                 WHERE g.id = ?
                 """;
 
-        try (Connection connection = Database.getConnection();
+        try (Connection connection = dataSource.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setLong(1, genre.getId());
@@ -216,6 +230,7 @@ public class ProgramRepositoryJdbc implements ProgramRepository {
         return programs;
     }
 
+    @Override
     public Program add(Program program) {
         String sql = """
                 INSERT INTO programs (
@@ -229,7 +244,7 @@ public class ProgramRepositoryJdbc implements ProgramRepository {
                 RETURNING id
                 """;
 
-        try (Connection connection = Database.getConnection();
+        try (Connection connection = dataSource.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setString(1, program.getName());
@@ -253,11 +268,12 @@ public class ProgramRepositoryJdbc implements ProgramRepository {
         return null;
     }
 
+    @Override
     public Program update(Program program) {
         String sql = """
                 UPDATE programs
                 SET
-                    name = ?
+                    name = ?,
                     channel_id = ?,
                     genre_id = ?,
                     day_of_week = ?,
@@ -266,7 +282,7 @@ public class ProgramRepositoryJdbc implements ProgramRepository {
                 RETURNING id, name
                 """;
 
-        try (Connection connection = Database.getConnection();
+        try (Connection connection = dataSource.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setString(1, program.getName());
@@ -291,6 +307,7 @@ public class ProgramRepositoryJdbc implements ProgramRepository {
         return null;
     }
 
+    @Override
     public Program delete(Long id) {
         String sql = """
             WITH deleted_program AS (
@@ -312,7 +329,7 @@ public class ProgramRepositoryJdbc implements ProgramRepository {
             JOIN genres g ON dp.genre_id = g.id
             """;
 
-        try (Connection connection = Database.getConnection();
+        try (Connection connection = dataSource.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setLong(1, id);

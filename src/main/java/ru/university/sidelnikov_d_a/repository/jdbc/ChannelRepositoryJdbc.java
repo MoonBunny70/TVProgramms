@@ -1,20 +1,30 @@
 package ru.university.sidelnikov_d_a.repository.jdbc;
 
-import ru.university.sidelnikov_d_a.database.Database;
+import org.springframework.stereotype.Repository;
 import ru.university.sidelnikov_d_a.model.Channel;
 import ru.university.sidelnikov_d_a.repository.ChannelRepository;
 
+import javax.sql.DataSource;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+@Repository
 public class ChannelRepositoryJdbc implements ChannelRepository {
+
+    private final DataSource dataSource;
+
+    public ChannelRepositoryJdbc(DataSource dataSource) {
+        this.dataSource = dataSource;
+    }
+
+    @Override
     public List<Channel> getAll() {
         List<Channel> channels = new ArrayList<>();
 
         String sql = "SELECT id, name FROM channels";
 
-        try (Connection connection = Database.getConnection();
+        try (Connection connection = dataSource.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql);
              ResultSet resultSet = statement.executeQuery()) {
             while (resultSet.next()) {
@@ -34,10 +44,11 @@ public class ChannelRepositoryJdbc implements ChannelRepository {
         return channels;
     }
 
+    @Override
     public Channel getById(Long id) {
         String sql = "SELECT id, name FROM channels WHERE id = ?";
 
-        try (Connection connection = Database.getConnection();
+        try (Connection connection = dataSource.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setLong(1, id);
@@ -58,10 +69,11 @@ public class ChannelRepositoryJdbc implements ChannelRepository {
         return null;
     }
 
+    @Override
     public Channel add(Channel channel) {
         String sql = "INSERT INTO channels (name) VALUES (?) RETURNING id";
 
-        try (Connection connection = Database.getConnection();
+        try (Connection connection = dataSource.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setString(1, channel.getName());
@@ -80,6 +92,7 @@ public class ChannelRepositoryJdbc implements ChannelRepository {
         return null;
     }
 
+    @Override
     public Channel update(Channel channel) {
         String sql = """
                 UPDATE channels
@@ -88,7 +101,7 @@ public class ChannelRepositoryJdbc implements ChannelRepository {
                 RETURNING id, name
                 """;
 
-        try (Connection connection = Database.getConnection();
+        try (Connection connection = dataSource.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setLong(2, channel.getId());
@@ -110,6 +123,7 @@ public class ChannelRepositoryJdbc implements ChannelRepository {
         return null;
     }
 
+    @Override
     public Channel delete(Long id) {
         String sql = """
                 DELETE FROM channels
@@ -117,7 +131,7 @@ public class ChannelRepositoryJdbc implements ChannelRepository {
                 RETURNING id, name
                 """;
 
-        try (Connection connection = Database.getConnection();
+        try (Connection connection = dataSource.getConnection();
             PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setLong(1, id);
