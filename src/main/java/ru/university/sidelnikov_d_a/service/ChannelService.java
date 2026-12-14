@@ -52,7 +52,7 @@ public class ChannelService {
     public Channel delete(Long id) {
         Channel channel = getById(id);
 
-        if (channelRepository.getById(id) == null) {
+        if (channel == null) {
             throw new ChannelNotFoundException(id);
         }
 

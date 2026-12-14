@@ -53,7 +53,7 @@ public class GenreService {
     public Genre delete(Long id) {
         Genre genre = getById(id);
 
-        if (genreRepository.getById(id) == null) {
+        if (genre == null) {
             throw new GenreNotFoundException(id);
         }
 

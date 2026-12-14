@@ -1,0 +1,18 @@
+CREATE TABLE IF NOT EXISTS channels (
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS genres (
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(30) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS programs (
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(30) NOT NULL,
+    channel_id BIGINT NOT NULL REFERENCES channels(id),
+    genre_id BIGINT NOT NULL REFERENCES genres(id),
+    day_of_week VARCHAR(20) NOT NULL,
+    start_time TIME NOT NULL
+);
