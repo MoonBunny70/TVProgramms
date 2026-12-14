@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Телепрограммы — TV Programms</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <a href="/" class="brand">
+            <span class="brand-icon">TV</span>
+            <span>TV Programms</span>
+        </a>
+
+        <div class="sidebar-label">МЕНЮ</div>
+
+        <nav class="navigation">
+            <a href="/" class="nav-link">
+                <span>⌂</span> Главная
+            </a>
+            <a href="/programs" class="nav-link active">
+                <span>▤</span> Телепрограммы
+            </a>
+            <a href="/channels" class="nav-link">
+                <span>▣</span> Телеканалы
+            </a>
+            <a href="/genres" class="nav-link">
+                <span>◇</span> Жанры
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            Система управления
+            <span class="version">v1.0</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">
+                    Рабочее пространство / Телепрограммы
+                </div>
+                <h1>Телепрограммы</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="date-label">TV Management System</span>
+                <div class="user-avatar">TV</div>
+            </div>
+        </header>
+
+        <section class="management-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">УПРАВЛЕНИЕ РАСПИСАНИЕМ</span>
+                    <h2>Все телепередачи</h2>
+                </div>
+
+                <span class="stat-description">
+                    Всего:
+                    <strong th:text="${programs.size()}">0</strong>
+                </span>
+            </div>
+
+            <div class="table-container">
+
+                <table class="program-table">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Телеканал</th>
+                        <th>Жанр</th>
+                        <th>День недели</th>
+                        <th>Время</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="program : ${programs}">
+                        <td th:text="${program.id}">1</td>
+
+                        <td class="program-name"
+                            th:text="${program.name}">
+                            Название передачи
+                        </td>
+
+                        <td th:text="${program.channel.name}">
+                            Телеканал
+                        </td>
+
+                        <td>
+                                <span class="genre-badge"
+                                      th:text="${program.genre.name}">
+                                    Жанр
+                                </span>
+                        </td>
+
+                        <td th:text="${program.dayOfWeek}">
+                            MONDAY
+                        </td>
+
+                        <td class="program-time"
+                            th:text="${#temporals.format(program.startTime, 'HH:mm')}">
+                            12:00
+                        </td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(programs)}">
+                        <td colspan="6" class="empty-state">
+                            Телепрограммы пока отсутствуют.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <a href="/" class="back-link">
+                ← Вернуться на главную
+            </a>
+
+        </section>
+
+        <footer class="footer">
+            <span>TV Programms © 2026</span>
+            <span>Система управления телепрограммами</span>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

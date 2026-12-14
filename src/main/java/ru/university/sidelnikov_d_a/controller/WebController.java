@@ -46,4 +46,23 @@ public class WebController {
 
         return "index";
     }
+
+
+    @GetMapping("/programs")
+    public String programs(Model model) {
+        model.addAttribute("programs", programService.getAll());
+        return "programs";
+    }
+
+    @GetMapping("/channels")
+    public String channels(Model model) {
+        model.addAttribute("channels", channelService.getAll());
+        return "channels";
+    }
+
+    @GetMapping("/genres")
+    public String genres(Model model) {
+        model.addAttribute("genres", genreService.getAll());
+        return "genres";
+    }
 }
