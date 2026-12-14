@@ -40,7 +40,7 @@ dependencies {
 }
 
 application {
-    mainClass = 'ru.university.sidelnikov_d_a.Main'
+    mainClass = 'ru.university.sidelnikov_d_a.TvprogrammsApplication'
 }
 
 tasks.withType(JavaCompile).configureEach {

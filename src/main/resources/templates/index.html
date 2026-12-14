@@ -88,21 +88,21 @@
                 <article class="stat-card">
                     <div class="stat-icon purple">▤</div>
                     <span class="stat-label">Телепрограммы</span>
-                    <strong>—</strong>
+                    <strong th:text="${programCount}">0</strong>
                     <span class="stat-description">Всего передач</span>
                 </article>
 
                 <article class="stat-card">
                     <div class="stat-icon blue">▣</div>
                     <span class="stat-label">Телеканалы</span>
-                    <strong>—</strong>
+                    <strong th:text="${channelCount}">0</strong>
                     <span class="stat-description">Всего каналов</span>
                 </article>
 
                 <article class="stat-card">
                     <div class="stat-icon orange">◇</div>
                     <span class="stat-label">Жанры</span>
-                    <strong>—</strong>
+                    <strong th:text="${genreCount}">0</strong>
                     <span class="stat-description">Всего категорий</span>
                 </article>
             </div>
