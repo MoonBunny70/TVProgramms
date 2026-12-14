@@ -116,27 +116,60 @@
                     <tr>
                         <th>ID</th>
                         <th>Название жанра</th>
+                        <th>Действие</th>>
                     </tr>
                     </thead>
 
                     <tbody>
-                    <tr th:each="genre : ${genres}">
-                        <td th:text="${genre.id}">1</td>
+                        <tr th:each="genre : ${genres}">
+                            <td th:text="${genre.id}">1</td>
 
-                        <td class="program-name"
-                            th:text="${genre.name}">
-                            Название жанра
-                        </td>
-                    </tr>
+                            <td>
+                                <form th:action="@{/genres/update}"
+                                      method="post"
+                                      class="edit-form">
 
-                    <tr th:if="${#lists.isEmpty(genres)}">
-                        <td colspan="2" class="empty-state">
-                            Жанры пока отсутствуют.
-                        </td>
-                    </tr>
+                                    <input type="hidden"
+                                           name="id"
+                                           th:value="${genre.id}">
+
+                                    <input type="text"
+                                           name="name"
+                                           th:value="${genre.name}"
+                                           required
+                                           maxlength="100">
+
+                                    <button type="submit"
+                                            class="action-button edit-button">
+                                        Сохранить обновление
+                                    </button>
+                                </form>
+                            </td>
+
+                            <td class="actions-cell">
+                                <form th:action="@{/genres/delete}"
+                                      method="post"
+                                      onsubmit="return confirm('Вы действительно хотите удалить этот жанр?')">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           th:value="${genre.id}">
+
+                                    <button type="submit"
+                                            class="action-button delete-button">
+                                        Удалить
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(genres)}">
+                            <td colspan="3" class="empty-state">
+                                Жанры пока отсутствуют.
+                            </td>
+                        </tr>
                     </tbody>
                 </table>
-
             </div>
 
             <a href="/" class="back-link">

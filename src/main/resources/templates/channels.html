@@ -111,28 +111,64 @@
 
                 <table class="program-table">
                     <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Название телеканала</th>
-                    </tr>
+                        <tr>
+                            <th>ID</th>
+                            <th>Название телеканала</th>
+                            <th>Действия</th>
+                        </tr>
                     </thead>
 
+
                     <tbody>
-                    <tr th:each="channel : ${channels}">
-                        <td th:text="${channel.id}">1</td>
+                        <tr th:each="channel : ${channels}">
+                            <td th:text="${channel.id}">1</td>
 
-                        <td class="program-name"
-                            th:text="${channel.name}">
-                            Название канала
-                        </td>
-                    </tr>
+                            <td>
+                                <form th:action="@{/channels/update}"
+                                      method="post"
+                                      class="edit-form">
 
-                    <tr th:if="${#lists.isEmpty(channels)}">
-                        <td colspan="2" class="empty-state">
-                            Телеканалы пока отсутствуют.
-                        </td>
-                    </tr>
+                                    <input type="hidden"
+                                           name="id"
+                                           th:value="${channel.id}">
+
+                                    <input type="text"
+                                           name="name"
+                                           th:value="${channel.name}"
+                                           required
+                                           maxlength="100">
+
+                                    <button type="submit" class="action-button edit-button">
+                                        Сохранить обновление
+                                    </button>
+                                </form>
+                            </td>
+
+                            <td class="actions-cell">
+                                <form th:action="@{/channels/delete}"
+                                      method="post"
+                                      onsubmit="return confirm('Вы действительно хотите удалить этот телеканал?')">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           th:value="${channel.id}">
+
+                                    <button type="submit"
+                                            class="action-button delete-button">
+                                        Удалить
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(channels)}">
+                            <td colspan="3" class="empty-state">
+                                Телеканалы пока отсутствуют.
+                            </td>
+                        </tr>
                     </tbody>
+
+
                 </table>
 
             </div>

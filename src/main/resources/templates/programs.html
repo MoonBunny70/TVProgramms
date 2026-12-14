@@ -179,6 +179,7 @@
                         <th>Жанр</th>
                         <th>День недели</th>
                         <th>Время</th>
+                        <th>Действия</th>
                     </tr>
                     </thead>
 
@@ -210,10 +211,33 @@
                             th:text="${#temporals.format(program.startTime, 'HH:mm')}">
                             12:00
                         </td>
+
+                        <td class="actions-cell">
+                            <div class="program-actions">
+                                <a th:href="@{/programs/{id}/edit(id=${program.id})}"
+                                   class="action-button edit-button">
+                                    Редактировать
+                                </a>
+
+                                <form th:action="@{/programs/delete}"
+                                      method="post"
+                                      onsubmit="return confirm('Вы действительно хотите удалить эту телепередачу?')">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           th:value="${program.id}">
+
+                                    <button type="submit"
+                                            class="action-button delete-button">
+                                        Удалить
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
                     </tr>
 
                     <tr th:if="${#lists.isEmpty(programs)}">
-                        <td colspan="6" class="empty-state">
+                        <td colspan="7" class="empty-state">
                             Телепрограммы пока отсутствуют.
                         </td>
                     </tr>

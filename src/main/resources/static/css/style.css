@@ -654,3 +654,111 @@ a {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* Edit and delete actions */
+
+.edit-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.edit-form input {
+    width: 220px;
+    max-width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    font: inherit;
+    font-size: 12px;
+    color: var(--text);
+}
+
+.edit-form input:focus {
+    border-color: var(--accent);
+}
+
+.action-button {
+    padding: 9px 13px;
+    border: none;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.edit-button {
+    background: #f0edff;
+    color: var(--accent);
+}
+
+.edit-button:hover {
+    background: #e4dfff;
+}
+
+.actions-cell {
+    white-space: nowrap;
+}
+
+
+.delete-button {
+    background: #fff0f0;
+    color: #cf4848;
+}
+
+.delete-button:hover {
+    background: #ffe0e0;
+}
+
+.actions-cell form {
+    display: inline-block;
+}
+
+
+/* Program editing page */
+
+.form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.form-actions .primary-button {
+    margin-top: 0;
+    border: none;
+    cursor: pointer;
+    background: var(--accent);
+    color: white;
+}
+
+.cancel-button {
+    display: inline-block;
+    padding: 13px 19px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.cancel-button:hover {
+    background: #f6f7fb;
+    color: var(--text);
+}
+
+/* Program actions */
+
+.program-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.program-actions form {
+    display: inline-block;
+}
