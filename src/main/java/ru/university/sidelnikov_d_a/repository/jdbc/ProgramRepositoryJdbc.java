@@ -65,7 +65,7 @@ public class ProgramRepositoryJdbc implements ProgramRepository {
 
     public Program getById(Long id) {
         String sql = """
-                SELECT 
+                SELECT
                 p.id, p.name,
                 c.id AS channel_id, c.name AS channel_name,
                 g.id AS genre_id, g.name AS genre_name,
@@ -118,7 +118,7 @@ public class ProgramRepositoryJdbc implements ProgramRepository {
                 g.id AS genre_id, g.name AS genre_name,
                 p.day_of_week, p.start_time
                 FROM programs p
-                JOIN channels c ON p.channel1_id = c.id
+                JOIN channels c ON p.channel_id = c.id
                 JOIN genres g ON p.genre_id = g.id
                 WHERE c.id = ?
                 """;

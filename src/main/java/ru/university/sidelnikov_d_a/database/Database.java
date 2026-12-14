@@ -33,8 +33,8 @@ public class Database {
                 """;
 
         try (Connection connection = getConnection();
-
              Statement statement = connection.createStatement()) {
+
             statement.execute(channelSql);
             System.out.println("Таблица каналов создана!");
         } catch (SQLException e) {
@@ -51,7 +51,6 @@ public class Database {
                 """;
 
         try (Connection connection = getConnection();
-
              Statement statement = connection.createStatement()) {
 
             statement.execute(genreSql);
@@ -74,7 +73,6 @@ public class Database {
         """;
 
         try (Connection connection = getConnection();
-
              Statement statement = connection.createStatement()) {
 
             statement.execute(programsSql);
