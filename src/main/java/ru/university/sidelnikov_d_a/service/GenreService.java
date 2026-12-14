@@ -1,5 +1,7 @@
 package ru.university.sidelnikov_d_a.service;
 
+import org.springframework.stereotype.Service;
+
 import ru.university.sidelnikov_d_a.exception.GenreNotFoundException;
 import ru.university.sidelnikov_d_a.model.Genre;
 import ru.university.sidelnikov_d_a.repository.GenreRepository;
@@ -8,6 +10,7 @@ import ru.university.sidelnikov_d_a.validator.GenreValidator;
 
 import java.util.List;
 
+@Service
 public class GenreService {
     private final GenreRepository genreRepository;
     private final ProgramRepository programRepository;

@@ -1,5 +1,7 @@
 package ru.university.sidelnikov_d_a.service;
 
+import org.springframework.stereotype.Service;
+
 import ru.university.sidelnikov_d_a.exception.ChannelNotFoundException;
 import ru.university.sidelnikov_d_a.exception.GenreNotFoundException;
 import ru.university.sidelnikov_d_a.exception.ProgramNotFoundException;
@@ -11,6 +13,7 @@ import ru.university.sidelnikov_d_a.validator.ProgramValidator;
 
 import java.util.List;
 
+@Service
 public class ProgramService {
     private final ChannelRepository channelRepository;
     private final GenreRepository genreRepository;
