@@ -71,6 +71,44 @@
                 </span>
             </div>
 
+
+            <div th:if="${successMessage}"
+                 class="alert alert-success"
+                 th:text="${successMessage}">
+            </div>
+
+            <div th:if="${errorMessage}"
+                 class="alert alert-error"
+                 th:text="${errorMessage}">
+            </div>
+
+            <div class="form-card">
+                <h3>Добавить жанр</h3>
+
+                <form th:action="@{/genres}" method="post"
+                      class="channel-form">
+
+                    <div class="form-group">
+                        <label for="genreName">Название жанра</label>
+
+                        <input
+                                type="text"
+                                id="genreName"
+                                name="name"
+                                placeholder="Например, Документальный"
+                                required
+                                maxlength="100"
+                        >
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        + Добавить жанр
+                    </button>
+
+                </form>
+            </div>
+
+
             <div class="table-container">
 
                 <table class="program-table">

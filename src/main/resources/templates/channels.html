@@ -71,6 +71,42 @@
                 </span>
             </div>
 
+            <div th:if="${successMessage}"
+                 class="alert alert-success"
+                 th:text="${successMessage}">
+            </div>
+
+            <div th:if="${errorMessage}"
+                 class="alert alert-error"
+                 th:text="${errorMessage}">
+            </div>
+
+            <div class="form-card">
+                <h3>Добавить телеканал</h3>
+
+                <form th:action="@{/channels}" method="post"
+                      class="channel-form">
+
+                    <div class="form-group">
+                        <label for="channelName">Название канала</label>
+
+                        <input
+                                type="text"
+                                id="channelName"
+                                name="name"
+                                placeholder="Например, Первый канал"
+                                required
+                                maxlength="100"
+                        >
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        + Добавить канал
+                    </button>
+
+                </form>
+            </div>
+
             <div class="table-container">
 
                 <table class="program-table">

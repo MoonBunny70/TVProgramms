@@ -71,6 +71,103 @@
                 </span>
             </div>
 
+
+            <div th:if="${successMessage}"
+                 class="alert alert-success"
+                 th:text="${successMessage}">
+            </div>
+
+            <div th:if="${errorMessage}"
+                 class="alert alert-error"
+                 th:text="${errorMessage}">
+            </div>
+
+            <div class="form-card">
+                <h3>Добавить телепередачу</h3>
+
+                <form th:action="@{/programs}" method="post"
+                      class="program-form">
+
+                    <div class="form-group">
+                        <label for="programName">Название передачи</label>
+
+                        <input
+                                type="text"
+                                id="programName"
+                                name="name"
+                                placeholder="Например, Новости"
+                                required
+                                maxlength="100"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="channelId">Телеканал</label>
+
+                        <select id="channelId" name="channelId" required>
+                            <option value="" disabled selected>
+                                Выберите телеканал
+                            </option>
+
+                            <option th:each="channel : ${channels}"
+                                    th:value="${channel.id}"
+                                    th:text="${channel.name}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="genreId">Жанр</label>
+
+                        <select id="genreId" name="genreId" required>
+                            <option value="" disabled selected>
+                                Выберите жанр
+                            </option>
+
+                            <option th:each="genre : ${genres}"
+                                    th:value="${genre.id}"
+                                    th:text="${genre.name}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dayOfWeek">День недели</label>
+
+                        <select id="dayOfWeek" name="dayOfWeek" required>
+                            <option value="" disabled selected>
+                                Выберите день
+                            </option>
+
+                            <option value="MONDAY">Понедельник</option>
+                            <option value="TUESDAY">Вторник</option>
+                            <option value="WEDNESDAY">Среда</option>
+                            <option value="THURSDAY">Четверг</option>
+                            <option value="FRIDAY">Пятница</option>
+                            <option value="SATURDAY">Суббота</option>
+                            <option value="SUNDAY">Воскресенье</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="startTime">Время начала</label>
+
+                        <input
+                                type="time"
+                                id="startTime"
+                                name="startTime"
+                                required
+                        >
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        + Добавить передачу
+                    </button>
+
+                </form>
+            </div>
+
+
             <div class="table-container">
 
                 <table class="program-table">

@@ -533,3 +533,124 @@ a {
 .back-link:hover {
     text-decoration: underline;
 }
+
+/* Channel management forms */
+
+.form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.form-card h3 {
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.channel-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-width: 220px;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    font: inherit;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.form-group input:focus {
+    border-color: var(--accent);
+}
+
+.channel-form .primary-button {
+    margin-top: 0;
+    border: none;
+    cursor: pointer;
+    background: var(--accent);
+    color: white;
+}
+
+.alert {
+    padding: 13px 16px;
+    border-radius: 9px;
+    margin-bottom: 18px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.alert-success {
+    background: #e8f8ef;
+    color: #278653;
+}
+
+.alert-error {
+    background: #fff0f0;
+    color: #cf4848;
+}
+
+
+/* Program management form */
+
+.program-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.program-form select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: white;
+    font: inherit;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.program-form select:focus {
+    border-color: var(--accent);
+}
+
+.program-form input:focus {
+    border-color: var(--accent);
+}
+
+.program-form .primary-button {
+    margin-top: 0;
+    border: none;
+    cursor: pointer;
+    background: var(--accent);
+    color: white;
+    justify-self: start;
+}
+
+@media (max-width: 650px) {
+    .program-form {
+        grid-template-columns: 1fr;
+    }
+}
