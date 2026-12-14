@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TV Programms — Главная</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <a href="/" class="brand">
+            <span class="brand-icon">TV</span>
+            <span>TV Programms</span>
+        </a>
+
+        <div class="sidebar-label">МЕНЮ</div>
+
+        <nav class="navigation">
+            <a href="/" class="nav-link active">
+                <span>⌂</span> Главная
+            </a>
+            <a href="/programs" class="nav-link">
+                <span>▤</span> Телепрограммы
+            </a>
+            <a href="/channels" class="nav-link">
+                <span>▣</span> Телеканалы
+            </a>
+            <a href="/genres" class="nav-link">
+                <span>◇</span> Жанры
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            Система управления
+            <span class="version">v1.0</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Рабочее пространство / Главная</div>
+                <h1>Панель управления</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="date-label">TV Management System</span>
+                <div class="user-avatar">TV</div>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <span class="eyebrow">ВАША ТЕЛЕПРОГРАММА</span>
+                <h2>Всё телевидение<br>под контролем.</h2>
+                <p>
+                    Управляйте телеканалами, расписанием передач
+                    и жанрами в одном месте.
+                </p>
+                <a href="/programs" class="primary-button">
+                    Перейти к программам →
+                </a>
+            </div>
+
+            <div class="welcome-decoration">
+                <div class="tv-screen">
+                    <div class="tv-screen-inner">TV</div>
+                    <div class="tv-screen-caption">PROGRAMMS</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="statistics">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ОБЗОР</span>
+                    <h2>Статистика системы</h2>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-icon purple">▤</div>
+                    <span class="stat-label">Телепрограммы</span>
+                    <strong th:text="${programCount}">0</strong>
+                    <span class="stat-description">Всего передач</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">▣</div>
+                    <span class="stat-label">Телеканалы</span>
+                    <strong th:text="${channelCount}">0</strong>
+                    <span class="stat-description">Всего каналов</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">◇</div>
+                    <span class="stat-label">Жанры</span>
+                    <strong th:text="${genreCount}">0</strong>
+                    <span class="stat-description">Всего категорий</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="management-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">УПРАВЛЕНИЕ</span>
+                    <h2>Разделы приложения</h2>
+                </div>
+            </div>
+
+            <div class="management-grid">
+
+                <article class="management-card" id="programs">
+                    <div class="management-icon purple">▤</div>
+                    <h3>Телепрограммы</h3>
+                    <p>
+                        Создавайте, редактируйте и удаляйте
+                        телевизионные передачи.
+                    </p>
+                    <a href="/programs" class="card-link">
+                        Открыть раздел →
+                    </a>
+                </article>
+
+                <article class="management-card" id="channels">
+                    <div class="management-icon blue">▣</div>
+                    <h3>Телеканалы</h3>
+                    <p>
+                        Управляйте списком телеканалов
+                        и их информацией.
+                    </p>
+                    <a href="/channels" class="card-link">
+                        Открыть раздел →
+                    </a>
+                </article>
+
+                <article class="management-card" id="genres">
+                    <div class="management-icon orange">◇</div>
+                    <h3>Жанры</h3>
+                    <p>
+                        Организуйте категории
+                        и классификацию передач.
+                    </p>
+                    <a href="/genres" class="card-link">
+                        Открыть раздел →
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <footer class="footer">
+            <span>TV Programms © 2026</span>
+            <span>Система управления телепрограммами</span>
+        </footer>
+
+    </main>
+</div>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Редактирование передачи — TV Programms</title>
+        <link rel="stylesheet" th:href="@{/css/style.css}">
+    </head>
+    <body>
+
+    <div class="app-layout">
+
+        <aside class="sidebar">
+            <a href="/" class="brand">
+                <span class="brand-icon">TV</span>
+                <span>TV Programms</span>
+            </a>
+
+            <div class="sidebar-label">МЕНЮ</div>
+
+            <nav class="navigation">
+                <a href="/" class="nav-link">
+                    <span>⌂</span> Главная
+                </a>
+                <a href="/programs" class="nav-link active">
+                    <span>▤</span> Телепрограммы
+                </a>
+                <a href="/channels" class="nav-link">
+                    <span>▣</span> Телеканалы
+                </a>
+                <a href="/genres" class="nav-link">
+                    <span>◇</span> Жанры
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-dot"></div>
+                Система управления
+                <span class="version">v1.0</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <div class="breadcrumb">
+                        Рабочее пространство / Телепрограммы / Редактирование
+                    </div>
+                    <h1>Редактирование передачи</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="date-label">TV Management System</span>
+                    <div class="user-avatar">TV</div>
+                </div>
+            </header>
+
+            <section class="management-section">
+
+                <div class="form-card">
+
+                    <h3>
+                        Изменение телепередачи №
+                        <span th:text="${program.id}">1</span>
+                    </h3>
+
+                    <form th:action="@{/programs/update}"
+                          method="post"
+                          class="program-form">
+
+                        <input type="hidden"
+                               name="id"
+                               th:value="${program.id}">
+
+                        <div class="form-group">
+                            <label for="name">Название передачи</label>
+
+                            <input
+                                    type="text"
+                                    id="name"
+                                    name="name"
+                                    th:value="${program.name}"
+                                    required
+                                    maxlength="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="channelId">Телеканал</label>
+
+                            <select id="channelId" name="channelId" required>
+
+                                <option th:each="channel : ${channels}"
+                                        th:value="${channel.id}"
+                                        th:text="${channel.name}"
+                                        th:selected="${channel.id == program.channel.id}">
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="genreId">Жанр</label>
+
+                            <select id="genreId" name="genreId" required>
+
+                                <option th:each="genre : ${genres}"
+                                        th:value="${genre.id}"
+                                        th:text="${genre.name}"
+                                        th:selected="${genre.id == program.genre.id}">
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dayOfWeek">День недели</label>
+
+                            <select id="dayOfWeek" name="dayOfWeek" required>
+
+                                <option value="MONDAY"
+                                        th:selected="${program.dayOfWeek.name() == 'MONDAY'}">
+                                    Понедельник
+                                </option>
+
+                                <option value="TUESDAY"
+                                        th:selected="${program.dayOfWeek.name() == 'TUESDAY'}">
+                                    Вторник
+                                </option>
+
+                                <option value="WEDNESDAY"
+                                        th:selected="${program.dayOfWeek.name() == 'WEDNESDAY'}">
+                                    Среда
+                                </option>
+
+                                <option value="THURSDAY"
+                                        th:selected="${program.dayOfWeek.name() == 'THURSDAY'}">
+                                    Четверг
+                                </option>
+
+                                <option value="FRIDAY"
+                                        th:selected="${program.dayOfWeek.name() == 'FRIDAY'}">
+                                    Пятница
+                                </option>
+
+                                <option value="SATURDAY"
+                                        th:selected="${program.dayOfWeek.name() == 'SATURDAY'}">
+                                    Суббота
+                                </option>
+
+                                <option value="SUNDAY"
+                                        th:selected="${program.dayOfWeek.name() == 'SUNDAY'}">
+                                    Воскресенье
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="startTime">Время начала</label>
+
+                            <input
+                                    type="time"
+                                    id="startTime"
+                                    name="startTime"
+                                    th:value="${#temporals.format(program.startTime, 'HH:mm')}"
+                                    required>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="primary-button">
+                                Сохранить изменения
+                            </button>
+
+                            <a href="/programs" class="cancel-button">
+                                Отмена
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <span>TV Programms © 2026</span>
+                <span>Система управления телепрограммами</span>
+            </footer>
+
+        </main>
+    </div>
+
+    </body>
+</html>

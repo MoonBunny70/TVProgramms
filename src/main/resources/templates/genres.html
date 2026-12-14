@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Жанры — TV Programms</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <a href="/" class="brand">
+            <span class="brand-icon">TV</span>
+            <span>TV Programms</span>
+        </a>
+
+        <div class="sidebar-label">МЕНЮ</div>
+
+        <nav class="navigation">
+            <a href="/" class="nav-link">
+                <span>⌂</span> Главная
+            </a>
+            <a href="/programs" class="nav-link">
+                <span>▤</span> Телепрограммы
+            </a>
+            <a href="/channels" class="nav-link">
+                <span>▣</span> Телеканалы
+            </a>
+            <a href="/genres" class="nav-link active">
+                <span>◇</span> Жанры
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            Система управления
+            <span class="version">v1.0</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">
+                    Рабочее пространство / Жанры
+                </div>
+                <h1>Жанры</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="date-label">TV Management System</span>
+                <div class="user-avatar">TV</div>
+            </div>
+        </header>
+
+        <section class="management-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">КАТЕГОРИИ ПЕРЕДАЧ</span>
+                    <h2>Все жанры</h2>
+                </div>
+
+                <span class="stat-description">
+                    Всего:
+                    <strong th:text="${genres.size()}">0</strong>
+                </span>
+            </div>
+
+
+            <div th:if="${successMessage}"
+                 class="alert alert-success"
+                 th:text="${successMessage}">
+            </div>
+
+            <div th:if="${errorMessage}"
+                 class="alert alert-error"
+                 th:text="${errorMessage}">
+            </div>
+
+            <div class="form-card">
+                <h3>Добавить жанр</h3>
+
+                <form th:action="@{/genres}" method="post"
+                      class="channel-form">
+
+                    <div class="form-group">
+                        <label for="genreName">Название жанра</label>
+
+                        <input
+                                type="text"
+                                id="genreName"
+                                name="name"
+                                placeholder="Например, Документальный"
+                                required
+                                maxlength="100"
+                        >
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        + Добавить жанр
+                    </button>
+
+                </form>
+            </div>
+
+
+            <div class="table-container">
+
+                <table class="program-table">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название жанра</th>
+                        <th>Действия</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="genre : ${genres}">
+                            <td th:text="${genre.id}">1</td>
+
+                            <td>
+                                <form th:action="@{/genres/update}"
+                                      method="post"
+                                      class="edit-form">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           th:value="${genre.id}">
+
+                                    <input type="text"
+                                           name="name"
+                                           th:value="${genre.name}"
+                                           required
+                                           maxlength="100">
+
+                                    <button type="submit"
+                                            class="action-button edit-button">
+                                        Сохранить обновление
+                                    </button>
+                                </form>
+                            </td>
+
+                            <td class="actions-cell">
+                                <form th:action="@{/genres/delete}"
+                                      method="post"
+                                      onsubmit="return confirm('Вы действительно хотите удалить этот жанр?')">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           th:value="${genre.id}">
+
+                                    <button type="submit"
+                                            class="action-button delete-button">
+                                        Удалить
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(genres)}">
+                            <td colspan="3" class="empty-state">
+                                Жанры пока отсутствуют.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <a href="/" class="back-link">
+                ← Вернуться на главную
+            </a>
+
+        </section>
+
+        <footer class="footer">
+            <span>TV Programms © 2026</span>
+            <span>Система управления телепрограммами</span>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
