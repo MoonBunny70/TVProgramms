@@ -58,7 +58,7 @@ public class ChannelService {
 
         if (!programRepository.getByChannel(channel).isEmpty()) {
             throw new IllegalStateException(
-                    "Нельзя удалить канал, пока он используется в программах"
+                    "Нельзя удалить канал, пока он используется в телепрограммах"
             );
         }
 

@@ -59,7 +59,7 @@ public class GenreService {
 
         if (!programRepository.getByGenre(genre).isEmpty()) {
             throw new IllegalStateException(
-                    "Нельзя удалить жанр, пока он используется в других программах"
+                    "Нельзя удалить жанр, пока он используется в других телепрограммах"
             );
         }
 
